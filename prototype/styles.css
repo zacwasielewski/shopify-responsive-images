@@ -1,0 +1,216 @@
+:root {
+  --bg: #0f172a;
+  --bg-soft: #1e293b;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --good: #0ea5e9;
+  --ok: #64748b;
+  --watch: #f59e0b;
+  --alert: #ef4444;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 240px, #f1f5f9 240px, #f1f5f9 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  color: #fff;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+.brand__text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand__name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+.brand__tag { font-size: 0.82rem; color: #cbd5e1; }
+.badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.controls { padding: 22px; }
+
+/* ---------- Form ---------- */
+.trip-form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.field select,
+.field input {
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--ink);
+}
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.go {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+.go:hover { background: var(--accent-dark); }
+.go:active { transform: translateY(1px); }
+.disclaimer { margin: 0; font-size: 0.74rem; color: #94a3b8; text-align: center; }
+
+/* ---------- Summary ---------- */
+.summary {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.summary__label { font-size: 0.78rem; color: var(--ink-soft); }
+.summary__value { font-weight: 700; }
+.summary__alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.summary__alert.is-clear {
+  background: #ecfeff;
+  border-color: #a5f3fc;
+  color: #155e75;
+}
+.summary__alert b { display: block; margin-bottom: 2px; }
+
+/* ---------- Map ---------- */
+.map-panel { overflow: hidden; }
+#map { height: 460px; width: 100%; border-radius: var(--radius); }
+.leaflet-popup-content { margin: 10px 12px; font-family: inherit; }
+.mappop__city { font-weight: 700; margin-bottom: 2px; }
+.mappop__line { font-size: 0.85rem; color: var(--ink-soft); }
+.mappop__temp { font-weight: 700; color: var(--ink); }
+
+/* ---------- Timeline ---------- */
+.timeline-wrap { max-width: 1180px; margin: 28px auto 0; padding: 0 24px; }
+.timeline-title { font-size: 1.05rem; margin: 0 0 12px; color: var(--ink); }
+.timeline {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 14px;
+  scroll-snap-type: x mandatory;
+}
+.stop-card {
+  flex: 0 0 168px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  position: relative;
+}
+.stop-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12); }
+.stop-card.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,0.25); }
+.stop-card__time { font-size: 0.74rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+.stop-card__city { font-size: 0.95rem; font-weight: 700; margin: 2px 0 12px; line-height: 1.2; }
+.stop-card__icon { width: 44px; height: 44px; margin-bottom: 8px; }
+.stop-card__temp { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.stop-card__cond { font-size: 0.84rem; color: var(--ink-soft); margin-top: 4px; }
+.stop-card__meta { display: flex; gap: 12px; margin-top: 10px; font-size: 0.74rem; color: #94a3b8; }
+.stop-card__meta b { color: var(--ink-soft); font-weight: 700; }
+.tone-good  .stop-card__temp { color: #0284c7; }
+.tone-ok    .stop-card__temp { color: #475569; }
+.tone-watch .stop-card__temp { color: #d97706; }
+.tone-alert .stop-card__temp { color: #dc2626; }
+.dot {
+  position: absolute; top: 14px; right: 14px;
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.dot.tone-good  { background: var(--good); }
+.dot.tone-ok    { background: var(--ok); }
+.dot.tone-watch { background: var(--watch); }
+.dot.tone-alert { background: var(--alert); }
+
+/* ---------- Footer ---------- */
+.footer {
+  max-width: 1180px;
+  margin: 28px auto 40px;
+  padding: 0 24px;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 880px) {
+  body { background: linear-gradient(180deg, #0f172a 0%, #1e293b 200px, #f1f5f9 200px, #f1f5f9 100%); }
+  .layout { grid-template-columns: 1fr; }
+  #map { height: 340px; }
+}

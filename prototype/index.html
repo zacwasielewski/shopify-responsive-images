@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteCast — Weather for the whole way</title>
+  <meta name="description" content="RouteCast shows you the weather along your entire drive, at the time you'll actually be there — not just a forecast for one city." />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18 L9 6 L13 14 L17 9 L21 18" />
+          <circle cx="9" cy="6" r="0.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand__text">
+        <span class="brand__name">RouteCast</span>
+        <span class="brand__tag">Weather for the whole way</span>
+      </div>
+    </div>
+    <span class="badge">Prototype</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <form id="trip-form" class="trip-form" autocomplete="off">
+        <div class="field">
+          <label for="route">Trip</label>
+          <select id="route" name="route"></select>
+        </div>
+        <div class="field">
+          <label for="depart">Leaving at</label>
+          <input type="datetime-local" id="depart" name="depart" />
+        </div>
+        <button type="submit" class="go">Check the route</button>
+        <p class="disclaimer">Sample routes &amp; forecast — a working concept demo.</p>
+      </form>
+
+      <div id="summary" class="summary" hidden></div>
+    </section>
+
+    <section class="panel map-panel">
+      <div id="map" aria-label="Map of route with weather"></div>
+    </section>
+  </main>
+
+  <section class="timeline-wrap">
+    <h2 class="timeline-title">Along the way</h2>
+    <div id="timeline" class="timeline" role="list"></div>
+  </section>
+
+  <footer class="footer">
+    <p>RouteCast concept prototype. Map data © OpenStreetMap contributors. Forecast data is simulated for demonstration.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
